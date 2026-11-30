@@ -1,3 +1,4 @@
+# maximum RAM usage (S=2000), about 470G/504G
 amd@amd:~/julia_projects/uc/Uc2$ julia  --threads=127,1 --project=. src/script.jl
         S = 1, GeoLoad = 1, SEEDi = 0
     PfK = 0.75
