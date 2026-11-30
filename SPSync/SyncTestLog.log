@@ -2038,3 +2038,285 @@ lp_time=(0.00068, 2.2), mip_time=(11.2, 4.7); Ncut_off=(2, 0); Npruned=0
     PfK = 1.0
 lb= 5904.6, ub= 5911.0, agap= 6.4, rgap= 0.00108
 lp_time=(0.00052, 1.8), mip_time=(5.8, 4.0); Ncut_off=(2, 0); Npruned=0
+
+amd@amd:~/julia_projects/uc/Uc2$ julia  --threads=127,1 --project=. src/script.jl
+        S = 2000, GeoLoad = 1, SEEDi = 0
+    PfK = 0.75
+lb= 7270.4, ub= 7283.8, agap= 13.4, rgap= 0.00184
+lp_time=(0.0164, 23.2), mip_time=(143.8, 12.6); Ncut_off=(2, 5); Npruned=0
+    PfK = 1.0
+lb= 6282.7, ub= 6299.1, agap= 16.4, rgap= 0.0026
+lp_time=(0.00161, 9.4), mip_time=(37.0, 7.4); Ncut_off=(2, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 1
+    PfK = 0.75
+lb= 5673.8, ub= 5684.4, agap= 10.6, rgap= 0.00187
+lp_time=(0.01423, 16.7), mip_time=(166.4, 7.1); Ncut_off=(2, 5); Npruned=0
+    PfK = 1.0
+lb= 5640.2, ub= 5652.0, agap= 11.8, rgap= 0.00208
+lp_time=(0.02052, 13.8), mip_time=(75.8, 6.2); Ncut_off=(2, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 2
+    PfK = 0.75
+lb= 12488.0, ub= 12508.3, agap= 20.4, rgap= 0.00163
+lp_time=(0.00857, 9.2), mip_time=(153.8, 8.1); Ncut_off=(1, 6); Npruned=0
+    PfK = 1.0
+lb= 12137.9, ub= 12153.1, agap= 15.2, rgap= 0.00125
+lp_time=(0.00081, 3.7), mip_time=(22.9, 5.2); Ncut_off=(1, 1); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 3
+    PfK = 0.75
+lb= 7292.0, ub= 7304.3, agap= 12.4, rgap= 0.00169
+lp_time=(0.0105, 11.2), mip_time=(155.6, 7.3); Ncut_off=(1, 4); Npruned=0
+    PfK = 1.0
+lb= 7166.9, ub= 7175.5, agap= 8.6, rgap= 0.0012
+lp_time=(0.00344, 5.6), mip_time=(78.2, 5.3); Ncut_off=(1, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 4
+    PfK = 0.75
+lb= 7011.6, ub= 7028.9, agap= 17.3, rgap= 0.00246
+lp_time=(0.01123, 20.5), mip_time=(168.1, 15.0); Ncut_off=(2, 4); Npruned=0
+    PfK = 1.0
+lb= 6835.0, ub= 6849.1, agap= 14.1, rgap= 0.00206
+lp_time=(0.0116, 15.4), mip_time=(81.7, 6.8); Ncut_off=(2, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 5
+    PfK = 0.75
+lb= 9138.5, ub= 9180.4, agap= 41.9, rgap= 0.00456
+lp_time=(0.00762, 23.7), mip_time=(240.2, 14.8); Ncut_off=(1, 6); Npruned=0
+    PfK = 1.0
+lb= 8808.9, ub= 8827.5, agap= 18.6, rgap= 0.00211
+lp_time=(0.00207, 11.6), mip_time=(83.9, 7.8); Ncut_off=(1, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 6
+    PfK = 0.75
+lb= 10927.3, ub= 10964.1, agap= 36.8, rgap= 0.00336
+lp_time=(0.00092, 8.8), mip_time=(64.2, 12.9); Ncut_off=(2, 2); Npruned=0
+    PfK = 1.0
+lb= 7658.1, ub= 7675.2, agap= 17.1, rgap= 0.00223
+lp_time=(0.00303, 11.4), mip_time=(115.1, 7.7); Ncut_off=(2, 5); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 7
+    PfK = 0.75
+lb= 7329.4, ub= 7356.6, agap= 27.2, rgap= 0.0037
+lp_time=(0.01272, 17.8), mip_time=(167.1, 14.7); Ncut_off=(1, 5); Npruned=0
+    PfK = 1.0
+lb= 7126.1, ub= 7136.9, agap= 10.7, rgap= 0.0015
+lp_time=(0.01433, 10.1), mip_time=(73.6, 5.9); Ncut_off=(1, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 8
+    PfK = 0.75
+lb= 7156.6, ub= 7163.9, agap= 7.3, rgap= 0.00102
+lp_time=(0.01336, 11.3), mip_time=(148.9, 6.7); Ncut_off=(1, 5); Npruned=0
+    PfK = 1.0
+lb= 7116.7, ub= 7124.6, agap= 7.9, rgap= 0.00111
+lp_time=(0.01431, 9.0), mip_time=(104.0, 5.6); Ncut_off=(1, 5); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 9
+    PfK = 0.75
+lb= 14328.2, ub= 14359.7, agap= 31.6, rgap= 0.0022
+lp_time=(0.01447, 9.9), mip_time=(158.0, 7.8); Ncut_off=(1, 5); Npruned=0
+    PfK = 1.0
+lb= 12616.9, ub= 12638.7, agap= 21.8, rgap= 0.00172
+lp_time=(0.00087, 4.3), mip_time=(36.1, 5.4); Ncut_off=(1, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 10
+    PfK = 0.75
+lb= 6582.7, ub= 6591.9, agap= 9.2, rgap= 0.0014
+lp_time=(0.0175, 13.8), mip_time=(89.8, 6.7); Ncut_off=(1, 3); Npruned=0
+    PfK = 1.0
+lb= 6539.8, ub= 6548.0, agap= 8.2, rgap= 0.00125
+lp_time=(0.01349, 11.7), mip_time=(71.0, 6.0); Ncut_off=(1, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 11
+    PfK = 0.75
+lb= 7232.6, ub= 7243.9, agap= 11.3, rgap= 0.00156
+lp_time=(0.0148, 18.5), mip_time=(170.2, 8.7); Ncut_off=(2, 5); Npruned=0
+    PfK = 1.0
+lb= 7140.1, ub= 7149.3, agap= 9.2, rgap= 0.00129
+lp_time=(0.00293, 8.6), mip_time=(52.0, 6.7); Ncut_off=(2, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 12
+    PfK = 0.75
+lb= 7125.2, ub= 7141.6, agap= 16.4, rgap= 0.0023
+lp_time=(0.00528, 12.1), mip_time=(159.8, 8.7); Ncut_off=(3, 4); Npruned=0
+    PfK = 1.0
+lb= 6229.8, ub= 6243.1, agap= 13.3, rgap= 0.00214
+lp_time=(0.01481, 14.9), mip_time=(74.4, 8.0); Ncut_off=(2, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 13
+    PfK = 0.75
+lb= 5774.6, ub= 5796.0, agap= 21.4, rgap= 0.00369
+lp_time=(0.01598, 40.8), mip_time=(336.0, 16.2); Ncut_off=(3, 11); Npruned=0
+    PfK = 1.0
+lb= 5499.6, ub= 5508.8, agap= 9.2, rgap= 0.00167
+lp_time=(0.01157, 17.3), mip_time=(117.0, 5.7); Ncut_off=(2, 5); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 14
+    PfK = 0.75
+lb= 6846.4, ub= 6858.4, agap= 12.0, rgap= 0.00175
+lp_time=(0.01491, 18.9), mip_time=(115.8, 11.0); Ncut_off=(3, 3); Npruned=0
+    PfK = 1.0
+lb= 6698.5, ub= 6708.0, agap= 9.5, rgap= 0.00141
+lp_time=(0.01215, 11.6), mip_time=(66.1, 5.6); Ncut_off=(2, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 15
+    PfK = 0.75
+lb= 7142.9, ub= 7154.6, agap= 11.7, rgap= 0.00163
+lp_time=(0.00542, 12.6), mip_time=(154.6, 10.3); Ncut_off=(1, 4); Npruned=0
+    PfK = 1.0
+lb= 7091.0, ub= 7101.8, agap= 10.8, rgap= 0.00152
+lp_time=(0.00106, 6.0), mip_time=(33.4, 7.4); Ncut_off=(1, 1); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 16
+    PfK = 0.75
+lb= 7567.6, ub= 7579.2, agap= 11.7, rgap= 0.00154
+lp_time=(0.01407, 22.4), mip_time=(143.7, 7.6); Ncut_off=(2, 4); Npruned=0
+    PfK = 1.0
+lb= 7124.9, ub= 7133.0, agap= 8.1, rgap= 0.00114
+lp_time=(0.01034, 16.4), mip_time=(134.6, 6.7); Ncut_off=(2, 6); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 17
+    PfK = 0.75
+lb= 6859.4, ub= 6870.9, agap= 11.5, rgap= 0.00168
+lp_time=(0.00884, 13.6), mip_time=(197.6, 7.4); Ncut_off=(3, 8); Npruned=0
+    PfK = 1.0
+lb= 6724.8, ub= 6733.4, agap= 8.6, rgap= 0.00127
+lp_time=(0.00086, 4.3), mip_time=(52.0, 6.3); Ncut_off=(1, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 18
+    PfK = 0.75
+lb= 8530.9, ub= 8556.1, agap= 25.2, rgap= 0.00294
+lp_time=(0.00503, 15.9), mip_time=(182.1, 15.6); Ncut_off=(2, 4); Npruned=0
+    PfK = 1.0
+lb= 8424.2, ub= 8436.5, agap= 12.3, rgap= 0.00146
+lp_time=(0.00108, 7.0), mip_time=(64.6, 6.1); Ncut_off=(1, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 19
+    PfK = 0.75
+lb= 17415.8, ub= 17446.5, agap= 30.7, rgap= 0.00176
+lp_time=(0.00492, 6.0), mip_time=(81.0, 6.4); Ncut_off=(1, 2); Npruned=0
+    PfK = 1.0
+lb= 14925.1, ub= 14951.8, agap= 26.8, rgap= 0.00179
+lp_time=(0.00208, 5.6), mip_time=(59.7, 5.3); Ncut_off=(1, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 20
+    PfK = 0.75
+lb= 7228.1, ub= 7242.2, agap= 14.1, rgap= 0.00194
+lp_time=(0.01366, 14.0), mip_time=(109.8, 7.0); Ncut_off=(1, 3); Npruned=0
+    PfK = 1.0
+lb= 7204.3, ub= 7216.9, agap= 12.6, rgap= 0.00175
+lp_time=(0.00837, 9.5), mip_time=(59.3, 6.0); Ncut_off=(2, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 21
+    PfK = 0.75
+lb= 7419.0, ub= 7435.7, agap= 16.7, rgap= 0.00225
+lp_time=(0.00799, 24.3), mip_time=(175.9, 9.0); Ncut_off=(2, 5); Npruned=0
+    PfK = 1.0
+lb= 6856.0, ub= 6866.9, agap= 11.0, rgap= 0.0016
+lp_time=(0.01062, 12.7), mip_time=(86.7, 6.0); Ncut_off=(2, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 22
+    PfK = 0.75
+lb= 9798.9, ub= 9819.9, agap= 21.0, rgap= 0.00214
+lp_time=(0.00128, 5.8), mip_time=(38.1, 6.7); Ncut_off=(1, 1); Npruned=0
+    PfK = 1.0
+lb= 9765.2, ub= 9780.3, agap= 15.2, rgap= 0.00155
+lp_time=(0.00077, 3.2), mip_time=(25.4, 4.8); Ncut_off=(1, 1); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 23
+    PfK = 0.75
+lb= 7252.4, ub= 7259.0, agap= 6.7, rgap= 0.00092
+lp_time=(0.0118, 11.2), mip_time=(113.0, 8.7); Ncut_off=(1, 3); Npruned=0
+    PfK = 1.0
+lb= 7179.3, ub= 7184.8, agap= 5.5, rgap= 0.00077
+lp_time=(0.00884, 6.8), mip_time=(65.2, 6.4); Ncut_off=(1, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 24
+    PfK = 0.75
+lb= 7118.2, ub= 7128.0, agap= 9.8, rgap= 0.00137
+lp_time=(0.01137, 11.2), mip_time=(99.7, 9.6); Ncut_off=(1, 3); Npruned=0
+    PfK = 1.0
+lb= 6993.8, ub= 7002.2, agap= 8.4, rgap= 0.0012
+lp_time=(0.00912, 8.7), mip_time=(73.7, 5.9); Ncut_off=(2, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 25
+    PfK = 0.75
+lb= 11190.6, ub= 11220.5, agap= 29.9, rgap= 0.00267
+lp_time=(0.0156, 13.7), mip_time=(248.9, 9.4); Ncut_off=(1, 8); Npruned=0
+    PfK = 1.0
+lb= 10168.5, ub= 10185.5, agap= 17.0, rgap= 0.00167
+lp_time=(0.00071, 4.1), mip_time=(24.6, 5.6); Ncut_off=(1, 1); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 26
+    PfK = 0.75
+lb= 11720.3, ub= 11741.1, agap= 20.8, rgap= 0.00178
+lp_time=(0.00086, 4.7), mip_time=(44.9, 11.1); Ncut_off=(1, 1); Npruned=0
+    PfK = 1.0
+lb= 11620.4, ub= 11637.6, agap= 17.2, rgap= 0.00148
+lp_time=(0.001, 3.7), mip_time=(22.7, 5.4); Ncut_off=(1, 1); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 27
+    PfK = 0.75
+lb= 7227.9, ub= 7240.0, agap= 12.0, rgap= 0.00166
+lp_time=(0.00094, 9.4), mip_time=(20.4, 6.8); Ncut_off=(2, 0); Npruned=0
+    PfK = 1.0
+lb= 6984.3, ub= 6992.3, agap= 7.9, rgap= 0.00113
+lp_time=(0.0188, 11.2), mip_time=(80.1, 6.1); Ncut_off=(2, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 28
+    PfK = 0.75
+lb= 5765.0, ub= 5776.1, agap= 11.1, rgap= 0.00193
+lp_time=(0.02257, 25.2), mip_time=(237.8, 9.9); Ncut_off=(3, 8); Npruned=0
+    PfK = 1.0
+lb= 5645.7, ub= 5656.2, agap= 10.5, rgap= 0.00186
+lp_time=(0.00899, 10.8), mip_time=(78.5, 5.7); Ncut_off=(2, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 29
+    PfK = 0.75
+lb= 6960.9, ub= 6972.9, agap= 11.9, rgap= 0.00171
+lp_time=(0.01078, 17.4), mip_time=(206.2, 7.7); Ncut_off=(1, 7); Npruned=0
+    PfK = 1.0
+lb= 6816.8, ub= 6827.0, agap= 10.2, rgap= 0.00149
+lp_time=(0.01533, 10.5), mip_time=(76.8, 5.3); Ncut_off=(1, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 30
+    PfK = 0.75
+lb= 6865.9, ub= 6877.0, agap= 11.1, rgap= 0.00162
+lp_time=(0.00217, 12.0), mip_time=(111.7, 7.9); Ncut_off=(2, 3); Npruned=0
+    PfK = 1.0
+lb= 6762.8, ub= 6773.0, agap= 10.2, rgap= 0.00151
+lp_time=(0.0133, 12.0), mip_time=(72.2, 5.9); Ncut_off=(2, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 31
+    PfK = 0.75
+lb= 6935.4, ub= 6948.5, agap= 13.1, rgap= 0.00189
+lp_time=(0.01705, 33.2), mip_time=(299.6, 9.7); Ncut_off=(2, 10); Npruned=0
+    PfK = 1.0
+lb= 6694.5, ub= 6702.6, agap= 8.1, rgap= 0.0012
+lp_time=(0.009, 14.3), mip_time=(93.5, 5.6); Ncut_off=(2, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 32
+    PfK = 0.75
+lb= 6958.6, ub= 6972.4, agap= 13.8, rgap= 0.00199
+lp_time=(0.01022, 11.9), mip_time=(110.1, 9.6); Ncut_off=(1, 3); Npruned=0
+    PfK = 1.0
+lb= 6790.7, ub= 6802.5, agap= 11.8, rgap= 0.00174
+lp_time=(0.02045, 13.3), mip_time=(57.2, 6.2); Ncut_off=(2, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 33
+    PfK = 0.75
+lb= 6921.8, ub= 6930.2, agap= 8.3, rgap= 0.0012
+lp_time=(0.00935, 10.6), mip_time=(99.7, 6.8); Ncut_off=(2, 3); Npruned=0
+    PfK = 1.0
+lb= 6898.0, ub= 6904.1, agap= 6.1, rgap= 0.00088
+lp_time=(0.00582, 6.3), mip_time=(55.3, 6.0); Ncut_off=(2, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 34
+    PfK = 0.75
+lb= 7810.6, ub= 7834.2, agap= 23.6, rgap= 0.00302
+lp_time=(0.01414, 16.8), mip_time=(168.8, 11.3); Ncut_off=(2, 5); Npruned=0
+    PfK = 1.0
+lb= 7644.4, ub= 7663.6, agap= 19.3, rgap= 0.00251
+lp_time=(0.00077, 5.0), mip_time=(29.3, 8.8); Ncut_off=(1, 1); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 35
+    PfK = 0.75
+lb= 5893.2, ub= 5908.2, agap= 15.1, rgap= 0.00255
+lp_time=(0.01896, 26.7), mip_time=(234.2, 13.0); Ncut_off=(3, 5); Npruned=0
+    PfK = 1.0
+lb= 5621.1, ub= 5630.1, agap= 9.0, rgap= 0.00159
+lp_time=(0.00901, 14.0), mip_time=(87.0, 6.4); Ncut_off=(2, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 36
+    PfK = 0.75
+lb= 17748.1, ub= 17776.2, agap= 28.1, rgap= 0.00158
+lp_time=(0.01525, 11.1), mip_time=(140.3, 11.1); Ncut_off=(1, 3); Npruned=0
+    PfK = 1.0
+lb= 14878.2, ub= 14910.1, agap= 31.9, rgap= 0.00214
+lp_time=(0.00082, 3.8), mip_time=(44.7, 6.9); Ncut_off=(0, 2); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 37
+    PfK = 0.75
+lb= 7502.8, ub= 7524.8, agap= 22.0, rgap= 0.00292
+lp_time=(0.02226, 17.4), mip_time=(125.9, 8.2); Ncut_off=(1, 3); Npruned=0
+    PfK = 1.0
+lb= 7458.8, ub= 7476.6, agap= 17.7, rgap= 0.00237
+lp_time=(0.02327, 15.5), mip_time=(74.1, 6.7); Ncut_off=(1, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 38
+    PfK = 0.75
+lb= 6888.4, ub= 6896.8, agap= 8.3, rgap= 0.00121
+lp_time=(0.00928, 11.6), mip_time=(114.9, 6.7); Ncut_off=(1, 4); Npruned=0
+    PfK = 1.0
+lb= 6846.6, ub= 6853.6, agap= 7.0, rgap= 0.00102
+lp_time=(0.00093, 4.3), mip_time=(46.6, 5.6); Ncut_off=(1, 3); Npruned=0
+        S = 2000, GeoLoad = 1, SEEDi = 39
+    PfK = 0.75
+lb= 6657.4, ub= 6665.1, agap= 7.7, rgap= 0.00116
+lp_time=(0.0058, 10.8), mip_time=(117.7, 16.5); Ncut_off=(1, 3); Npruned=0
+    PfK = 1.0
+lb= 6603.0, ub= 6611.6, agap= 8.7, rgap= 0.00131
+lp_time=(0.01526, 12.2), mip_time=(63.0, 5.9); Ncut_off=(1, 3); Npruned=0
