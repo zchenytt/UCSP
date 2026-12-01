@@ -144,7 +144,51 @@ hist2d!(ax24, da[4], da[2]);
 scatterfit!(ax43, da[3], da[4]);
 hist2d!(ax34, da[4], da[3]);
 Label(f[0, :], tiTle, fontsize = 12)
-f
+fsave("S2000_true_0p75_time.svg", f)
 
-save("S2000_true_0p75_time.svg", f)
+
+
+
+
+
+
+
+
+
+
+
+ylb = map(x -> rich(x; font="SimSun"), ["Benders割分离次数", "sBen割分离次数"]);
+f = Figure(; size = (800, 300));
+ax = Axis(f[1,4], yticklabelsvisible=false, yticksvisible=false, ygridvisible=false, ylabel = rich("传输线1.0"; font = "SimSun"), yaxisposition = :right)
+hidespines!(ax)
+hidexdecorations!(ax)
+ax = Axis(f[2,4], yticklabelsvisible=false, yticksvisible=false, ygridvisible=false, ylabel = rich("传输线0.75"; font = "SimSun"), yaxisposition = :right)
+hidespines!(ax)
+hidexdecorations!(ax)
+bn, sb = D[1, true, 1.]["Ncut_off"];
+ax = Axis(f[1,1]; ylabel = ylb[2], title = rich(rich("S"; font = :italic), " = 1"), xgridvisible=false, ygridvisible=false);
+scatterfit!(ax, bn, sb);
+bn, sb = D[1, true, .75]["Ncut_off"];
+ax = Axis(f[2,1]; ylabel = ylb[2], xlabel = ylb[1], xgridvisible=false, ygridvisible=false);
+scatterfit!(ax, bn, sb);
+bn, sb = D[5, true, 1.]["Ncut_off"];
+ax = Axis(f[1,2]; title = rich(rich("S"; font = :italic), " = 5"), xgridvisible=false, ygridvisible=false);
+scatterfit!(ax, bn, sb);
+bn, sb = D[5, true, .75]["Ncut_off"];
+ax = Axis(f[2,2]; xgridvisible=false, xlabel = ylb[1], ygridvisible=false);
+scatterfit!(ax, bn, sb);
+bn, sb = D[127, true, 1.]["Ncut_off"];
+ax = Axis(f[1,3]; title = rich(rich("S"; font = :italic), " = 127"), xgridvisible=false, ygridvisible=false);
+scatterfit!(ax, bn, sb);
+bn, sb = D[127, true, .75]["Ncut_off"];
+ax = Axis(f[2,3]; xgridvisible=false, xlabel = ylb[1], ygridvisible=false);
+scatterfit!(ax, bn, sb);
+bn, sb = D[2000, true, 1.]["Ncut_off"];
+ax = Axis(f[1,4]; title = rich(rich("S"; font = :italic), " = 2000"), xgridvisible=false, ygridvisible=false);
+scatterfit!(ax, bn, sb);
+bn, sb = D[2000, true, .75]["Ncut_off"];
+ax = Axis(f[2,4]; xgridvisible=false,  xlabel = ylb[1], ygridvisible=false);
+scatterfit!(ax, bn, sb);
+Label(f[0, :], rich("考虑不同地理位置上母线负荷的不同模式，在四类不同场景数和两类不同的传输线容量缩放系数条件下的测试结果"; font = "SimSun"), fontsize = 14)
+save("Ncut_off_8_subplots.svg", f)
 
