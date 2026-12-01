@@ -57,3 +57,38 @@ scatterfit!(ax32, da[2], da[3]);
 hist2d!(ax23, da[3], da[2]);
 save("S1_false_0p75.svg", f)
 
+
+
+
+
+
+
+
+
+
+f = Figure(; size = (600, 400));
+cAd = D[2000, true, 1.0];
+# tiTle = rich(rich("S"; font = :italic), " = 127，考虑不同地理位置上母线负荷的不同模式，传输线容量缩放系数为0.75，在随机种子为0至39时的测试结果分布"; font="SimSun");
+myl, myu = cAd["lu"];
+da = 100 .* [map(rErr, myl, myu)];
+dla = map(x -> rich(x; font="SimSun"), ["传输线容量缩放系数为1.0"]);
+dclr = cV[[3]];
+# only the upper triangle will be transposed, hence leave it to the end
+ax11 = Axis(f[1,1]; title = rich("直方图"; font = "SimSun"), ylabel = dla[1], yticklabelcolor = dclr[1], ytickcolor = dclr[1], xgridvisible=false, ygridvisible=false);
+ax12 = Axis(f[1,2]; xticksvisible=false, xticklabelsvisible=false, title = rich("厢线图"; font = "SimSun"), xgridvisible=false, ygridvisible=false);
+hist!(ax11, da[1]; color = dclr[1], bins = 30);
+boxplot!(ax12, fill(1., 40), da[1]; color = dclr[1]);
+
+cAd = D[2000, true, 0.75];
+# tiTle = rich(rich("S"; font = :italic), " = 127，考虑不同地理位置上母线负荷的不同模式，传输线容量缩放系数为0.75，在随机种子为0至39时的测试结果分布"; font="SimSun");
+myl, myu = cAd["lu"];
+da = 100 .* [map(rErr, myl, myu)];
+dla = map(x -> rich(x; font="SimSun"), ["传输线容量缩放系数为0.75"]);
+dclr = cV[[3]];
+# only the upper triangle will be transposed, hence leave it to the end
+ax11 = Axis(f[2,1]; xlabel = rich("相对间隙/%"; font = "SimSun"), ylabel = dla[1], yticklabelcolor = dclr[1], ytickcolor = dclr[1], xgridvisible=false, ygridvisible=false);
+ax12 = Axis(f[2,2]; xticksvisible=false, xticklabelsvisible=false, xgridvisible=false, ygridvisible=false);
+hist!(ax11, da[1]; color = dclr[1], bins = 30);
+boxplot!(ax12, fill(1., 40), da[1]; color = dclr[1]);
+f
+save("S2000_2_by_2_rgap.svg", f)
