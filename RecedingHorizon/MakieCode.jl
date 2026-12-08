@@ -41,3 +41,53 @@ hidespines!(ax);hidexdecorations!(ax)
 ax = Axis(f[2,2]; ylabel = rich("所提策略对基准策略的代价比值"; font = "SimSun"), xticksvisible=false, xticklabelsvisible=false, xgridvisible=false, ygridvisible=false);
 boxplot!(ax, fill(1., 40), ratio; color = cV[3])
 save("RH_S_3_and_12_scatter_boxplot.svg", f)
+
+
+
+
+
+
+
+
+
+
+
+# Only to show Physical Dispatch Results
+fuel = 1e-5 * 5000 * [155.47361421084645, 148.44441724609035, 139.62196182531196, 131.4600420241839, 128.7325562554451, 116.87838495778314, 108.39922968423299, 102.80996742207074, 104.99328110346062, 102.97993881252502, 92.07831684413662, 88.91316026853048, 88.51358731281911, 75.3513761508031, 68.83472991496983, 64.91509759297941, 62.724745931199436, 62.17553667578111, 65.95701771380322, 72.4270738328866, 79.06851059789109, 85.79663287456403, 90.0988054966377, 73.80476594245232];
+buyur = 1e-5 * 5000 * [3.3413982430279296, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+gcur = 1e-5 * 5000 * [0.1710203069597398, 0.0, 33.48935025705958, 13.603252190765375, 0.0, 17.509124240149298, 29.284301017894887, 0.18714635823321402, 0.0, 0.0, 1.098943399738492, 0.33295893545578253, 0.0, 0.0, 22.743305348277275, 41.67489999932443, 33.89393100470717, 19.616822260500257, 1.2845184976098967, 2.010399633087008, 1.97627195549466, 0.0, 0.0, 0.4434798370591597];
+susd = 1e-5 * 5000 * [47.4341, 6.1819999999999995, 0.3988, 0.0, 68.93679999999999, 5.0424, 0.0, 42.377199999999995, 170.04940000000005, 7.3032, 0.8426, 0.0, 2.4794, 4.0325999999999995, 4.5825000000000005, 0.0, 0.0, 0.0, 4.6049999999999995, 23.848200000000002, 30.324199999999994, 31.814300000000003, 58.7881, 7.0249999999999995];
+p = [73.73, 73.51, 69.76, 67.22, 77.05, 71.79, 68.2, 66.6, 79.84, 83.7, 79.47, 78.57, 78.79, 72.09, 70.6, 70.07, 69.67, 69.89, 72.92, 75.04, 77.25, 85.43, 92.49, 81.89];
+x = [15, 19, 19, 19, 31, 30, 30, 31, 49, 57, 57, 57, 57, 50, 50, 51, 51, 51, 54, 54, 54, 60, 67, 62];
+l = [110.1, 101.59, 94.63, 89.71, 87.16, 85.73, 85.8, 86.93, 92.62, 97.86, 102.55, 107.37, 106.41, 99.56, 96.05, 95.19, 98.61, 108.53, 122.9, 122.67, 118.3, 116.32, 113.06, 105.98];
+w = [37.09, 28.08, 42.17, 30.0, 10.11, 28.19, 37.69, 24.92, 12.78, 14.16, 26.47, 31.23, 27.61, 34.09, 49.03, 59.22, 59.08, 61.24, 61.7, 54.02, 43.53, 33.58, 20.58, 32.57];
+using CairoMakie
+Makie.update_theme!(
+    fonts = (
+        regular = "Times New Roman",
+        bold = "Times New Roman Bold",
+        italic = "Times New Roman Italic",
+        bold_italic = "Times New Roman Bold Italic",
+    )
+)
+l1 = rich("(a) 各个时段上系统内处于开机状态的常规机组数目"; font="SimSun")
+l2 = rich("(b) 各个时段上系统供需平衡相关的各项系统级合计功率的比较"; font="SimSun")
+l3 = rich("(c) 各个时段上的各项代价"; font="SimSun")
+f = Figure(; size = (800, 600));
+axu = Axis(f[1,1]; ylabel = rich("机组数目"; font = "SimSun"), title = l1, xticks = 0:2:23, xgridvisible = false, ygridvisible = false);
+scatterlines!(axu, 0:23, x);
+ax = Axis(f[2,1]; ylabel = rich("功率/p.u."; font="SimSun"), title = l2, xticks = 0:2:23, xgridvisible = false, ygridvisible = false);
+l_m_w = l - w;
+scatterlines!(ax, 0:23, p; marker = :star4, linestyle=:dash, label = rich("常规机组出力"; font="SimSun"));
+scatterlines!(ax, 0:23, l; label = rich("负荷"; font="SimSun"));
+scatterlines!(ax, 0:23, w; marker = :ltriangle, label = rich("风电机组出力"; font="SimSun"));
+lines!(ax, 0:23, l_m_w; color = :black, linestyle = :dot, label = rich("负荷减风电"; font = "SimSun"));
+Legend(f[2,2], ax)
+axc = Axis(f[3,1]; ylabel = rich("代价/10", superscript("5"), "\$"; font="SimSun"), xlabel = rich("时段索引/h"; font = "SimSun"), title = l3, xticks = 0:2:23, xgridvisible = false, ygridvisible = false);
+scatterlines!(axc, 0:23, susd; linestyle = :dash, label = rich("机组启停代价"; font = "SimSun"));
+scatterlines!(axc, 0:23, fuel; marker = :star4, label = rich("机组发电代价"; font = "SimSun"));
+scatterlines!(axc, 0:23, gcur; label = rich("ρ的代价"; font = "SimSun"));
+scatterlines!(axc, 0:23, buyur; marker = :star4, linestyle = :dot, color = :black, label = rich(rich("r"; font = :italic), superscript(rich("a"; font=:italic)), rich("的代价"; font="SimSun")));
+Legend(f[3,2], axc)
+save("physics_3subplots.svg", f)
+
