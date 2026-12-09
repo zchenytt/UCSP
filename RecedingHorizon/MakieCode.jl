@@ -104,3 +104,25 @@ barplot!(ax, Cs, omat[2,:]; label=l2)
 barplot!(ax, Cs, omat[3,:]; label=l3)
 axislegend(ax; position = :lt)
 save("Kf_0p75_1_Inf.svg", f)
+
+
+
+lobs = [29, 39, 52, 57, 169];
+lvs = [2.4435000000000002, 2.6595, 5.609250000000001, 3.132, 5.8455];
+vv = [[1.88, 1.97, 1.44, 1.92, 2.44, 2.44, 1.89, 2.14, 2.38, 2.33, 2.44, 2.01, 1.75, 2.44, 2.05, 1.98, 1.66, 1.95, 0.86, 1.35, 0.77, 0.67, 0.7, 1.63], [2.37, 2.52, 2.66, 2.66, 2.66, 2.66, 2.66, 2.53, 2.28, 2.48, 2.22, 2.26, 2.17, 2.44, 2.66, 2.62, 2.64, 2.66, 1.83, 1.95, 2.29, 2.12, 1.96, 2.37], [5.53, 5.61, 5.61, 5.61, 5.61, 5.61, 5.61, 5.61, 5.61, 5.61, 5.61, 5.42, 4.66, 5.48, 5.61, 5.27, 5.31, 4.86, 2.69, 3.32, 3.2, 2.83, 2.57, 3.94], [2.58, 3.13, 3.13, 2.9, 3.13, 3.09, 2.83, 2.16, 1.71, 1.97, 1.57, 1.56, 1.84, 1.54, 1.69, 1.73, 1.43, 2.07, 1.94, 1.52, 2.07, 1.94, 1.47, 1.17], [5.69, 5.7, 5.11, 5.85, 5.85, 5.85, 5.85, 5.85, 5.85, 5.85, 5.85, 5.85, 5.08, 5.85, 5.85, 5.28, 5.54, 4.7, 2.73, 3.29, 3.3, 3.1, 3.22, 5.85]]
+using CairoMakie
+tt = rich("波兰2383节点系统中五条指定索引传输线上的功率流时序以及它们各自的限额"; font = "SimSun");
+xlb = rich("时段索引/h"; font = "SimSun")
+ylb = rich("传输功率/p.u."; font = "SimSun")
+mav = (:circle, :star4, :ltriangle, :rtriangle, :rect);
+Ts = 1:24;
+f = Figure(; size = (600, 300));
+ax = Axis(f[1,1]; xlabel = xlb, ylabel = ylb, title = tt, xticks = 1:2:24, xgridvisible=false, ygridvisible=false);
+for (v, i, m) = zip(vv, lobs, mav)
+    scatterlines!(ax, Ts, v; marker = m, label = string(i))
+end
+for (lv,m) = zip(lvs,mav)
+    scatterlines!(ax, [1,24], fill(lv, 2); marker = m, linestyle = :dot, color = :black)
+end
+Legend(f[1,2], ax)
+save("line_5_Flow_Limit_24h.svg",f)
