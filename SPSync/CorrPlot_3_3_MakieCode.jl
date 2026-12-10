@@ -25,36 +25,46 @@ function scatterfit!(ax, x, y)
 end;
 cV = Makie.wong_colors(); # a color vector of length 7
 
-cAd = D[1, false, .75];
-tiTle = rich(rich("S"; font = :italic), " = 1，对各母线负荷采用相同模式，传输线容量缩放系数为0.75，在随机种子为0至39时的测试结果分布"; font="SimSun");
+kfe() = rich(rich("K";font=:italic), superscript("f"), "=");
+Seq() = rich(rich("S";font=:italic), "=");
+_lds(t) = ifelse(t,"采用人工合成负荷，","采用真实负荷，")
+lds(t) = rich(_lds(t); font="SimSun")
+Ps = rich("频数"; font="SimSun");
+Sint,isRenGong,KfFlt = 1, false, 0.75;
+cAd = D[Sint, isRenGong, KfFlt];
+tiTle = rich(Seq(),"$Sint, ",lds(isRenGong),kfe(),string(KfFlt),
+"，在40个随机算例下的测试结果分布 (对角线-直方图, 上三角-2D直方图, 下三角-散点图)
+(首行子图的上标注注释它所在列的所有x轴数据；末列子图的右标注注释它所在行的所有y轴数据)";
+font="SimSun");
 grbl, grbu = cAd["GRB"];
 myl, myu = cAd["lu"];
 da = 100 .* [map(rErr, grbl, grbu), map(rErr, myl, myu), map(rErr, grbl, myu)];
 dla = map(x -> rich(x; font="SimSun"), ["直接求解", "所提算法", "混合指标"]);
 dclr = cV[4:-1:2];
-
+Xd = rich("相对间隙/%";font="SimSun");
 f = Figure(; size = (800, 600));
-# only the upper triangle will be transposed, hence leave it to the end
-ax11 = Axis(f[1,1]; ylabel = dla[1], ylabelcolor = dclr[1], yticklabelcolor = dclr[1], ytickcolor = dclr[1], xgridvisible=false, ygridvisible=false);
-ax21 = Axis(f[2,1]; ylabel = dla[2], ylabelcolor = dclr[2], xgridvisible=false, ygridvisible=false);
-ax31 = Axis(f[3,1]; ylabel = dla[3], xlabel = dla[1], ylabelcolor = dclr[3], xlabelcolor = dclr[1], xgridvisible=false, ygridvisible=false);
-ax32 = Axis(f[3,2]; xlabel = dla[2], xlabelcolor = dclr[2], xgridvisible=false, ygridvisible=false);
-ax33 = Axis(f[3,3]; xlabel = dla[3], xlabelcolor = dclr[3], yticklabelcolor = dclr[3], ytickcolor = dclr[3], xgridvisible=false, ygridvisible=false);
-# no labels
-ax22 = Axis(f[2,2]; yticklabelcolor = dclr[2], ytickcolor = dclr[2], xgridvisible=false, ygridvisible=false);
-# upper triangle
-ax12 = Axis(f[1,2]; title = tiTle, titlegap = 8.0, xgridvisible=false, ygridvisible=false);
-ax13 = Axis(f[1,3]; xgridvisible=false, ygridvisible=false);
-ax23 = Axis(f[2,3]; xgridvisible=false, ygridvisible=false);
-hist!(ax11, da[1]; color = dclr[1], bins = 30);
-hist!(ax22, da[2]; color = dclr[2], bins = 30);
-hist!(ax33, da[3]; color = dclr[3], bins = 30);
+for i=1:3
+    ax2 = Axis(f[i,3];ylabel=dla[i],ylabelcolor=dclr[i],yticklabelsvisible=false,yticksvisible=false,yaxisposition=:right,xgridvisible=false,ygridvisible=false); hidespines!(ax2); hidexdecorations!(ax2)
+end
+ax13 = Axis(f[1,3]; ylabel=Xd,title=dla[3],titlecolor=dclr[3],xgridvisible=false,ygridvisible=false)
+ax12 = Axis(f[1,2]; ylabel=Xd,title=dla[2],titlecolor=dclr[2],xgridvisible=false,ygridvisible=false)
+ax11 = Axis(f[1,1]; title=dla[1],titlecolor=dclr[1],ylabel=Ps,ylabelcolor=dclr[1],yticklabelcolor=dclr[1],ytickcolor=dclr[1], xgridvisible=false, ygridvisible=false);
+ax22 = Axis(f[2,2]; ylabel=Ps,ylabelcolor=dclr[2],yticklabelcolor=dclr[2],ytickcolor=dclr[2], xgridvisible=false, ygridvisible=false);
+ax33 = Axis(f[3,3]; xlabel=Xd,ylabel=Ps,ylabelcolor=dclr[3],yticklabelcolor=dclr[3],ytickcolor=dclr[3], xgridvisible=false, ygridvisible=false);
+ax23 = Axis(f[2,3]; ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax21 = Axis(f[2,1]; ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax31 = Axis(f[3,1]; ylabel=Xd,xlabel=Xd,xgridvisible=false,ygridvisible=false);
+ax32 = Axis(f[3,2]; ylabel=Xd,xlabel=Xd,xgridvisible=false,ygridvisible=false);
+for (ax,da,cl) = zip((ax11,ax22,ax33),da,dclr)
+    hist!(ax, da; color = cl, bins = 30)
+end
 scatterfit!(ax21, da[1], da[2]);
 hist2d!(ax12, da[2], da[1]);
 scatterfit!(ax31, da[1], da[3]);
 hist2d!(ax13, da[3], da[1]);
 scatterfit!(ax32, da[2], da[3]);
 hist2d!(ax23, da[3], da[2]);
+Label(f[0, :], tiTle)
 save("S1_false_0p75.svg", f)
 
 
