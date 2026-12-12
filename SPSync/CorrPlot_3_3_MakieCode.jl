@@ -171,43 +171,51 @@ save("S2000_true_0p75_time.svg", f)
 
 
 
-
-
-
-
-
+function scatterfit!(ax, x, y; c)
+    xba, yba = map(Statistics.mean, (x, y))
+    b = sum((x - xba)*(y - yba) for (x,y)=zip(x,y)) / sum((x - xba)^2 for x=x)
+    a = yba - (b)xba
+    scatter!(ax, x, y; color = c)
+    ablines!(ax, a, b; color = :tomato)
+end;
 ylb = map(x -> rich(x; font="SimSun"), ["Benders割分离次数", "sBen割分离次数"]);
 f = Figure(; size = (800, 300));
-ax = Axis(f[1,4], yticklabelsvisible=false, yticksvisible=false, ygridvisible=false, ylabel = rich("传输线1.0"; font = "SimSun"), yaxisposition = :right)
+ax = Axis(f[1,4], yticklabelsvisible=false, yticksvisible=false, ygridvisible=false, ylabelcolor=cV[1], ylabel = rich(kfe(),"1.0"; font = "SimSun"), yaxisposition = :right)
 hidespines!(ax)
 hidexdecorations!(ax)
-ax = Axis(f[2,4], yticklabelsvisible=false, yticksvisible=false, ygridvisible=false, ylabel = rich("传输线0.75"; font = "SimSun"), yaxisposition = :right)
+ax = Axis(f[2,4], yticklabelsvisible=false, yticksvisible=false, ygridvisible=false, ylabelcolor=cV[3], ylabel = rich(kfe(),"0.75"; font = "SimSun"), yaxisposition = :right)
 hidespines!(ax)
 hidexdecorations!(ax)
 bn, sb = D[1, true, 1.]["Ncut_off"];
 ax = Axis(f[1,1]; ylabel = ylb[2], title = rich(rich("S"; font = :italic), " = 1"), xgridvisible=false, ygridvisible=false);
-scatterfit!(ax, bn, sb);
+scatterfit!(ax, bn, sb; c = cV[1]);
 bn, sb = D[1, true, .75]["Ncut_off"];
 ax = Axis(f[2,1]; ylabel = ylb[2], xlabel = ylb[1], xgridvisible=false, ygridvisible=false);
-scatterfit!(ax, bn, sb);
+scatterfit!(ax, bn, sb; c = cV[3]);
 bn, sb = D[5, true, 1.]["Ncut_off"];
 ax = Axis(f[1,2]; title = rich(rich("S"; font = :italic), " = 5"), xgridvisible=false, ygridvisible=false);
-scatterfit!(ax, bn, sb);
+scatterfit!(ax, bn, sb; c = cV[1]);
 bn, sb = D[5, true, .75]["Ncut_off"];
 ax = Axis(f[2,2]; xgridvisible=false, xlabel = ylb[1], ygridvisible=false);
-scatterfit!(ax, bn, sb);
+scatterfit!(ax, bn, sb; c = cV[3]);
 bn, sb = D[127, true, 1.]["Ncut_off"];
 ax = Axis(f[1,3]; title = rich(rich("S"; font = :italic), " = 127"), xgridvisible=false, ygridvisible=false);
-scatterfit!(ax, bn, sb);
+scatterfit!(ax, bn, sb; c = cV[1]);
 bn, sb = D[127, true, .75]["Ncut_off"];
 ax = Axis(f[2,3]; xgridvisible=false, xlabel = ylb[1], ygridvisible=false);
-scatterfit!(ax, bn, sb);
+scatterfit!(ax, bn, sb; c = cV[3]);
 bn, sb = D[2000, true, 1.]["Ncut_off"];
 ax = Axis(f[1,4]; title = rich(rich("S"; font = :italic), " = 2000"), xgridvisible=false, ygridvisible=false);
-scatterfit!(ax, bn, sb);
+scatterfit!(ax, bn, sb; c = cV[1]);
 bn, sb = D[2000, true, .75]["Ncut_off"];
 ax = Axis(f[2,4]; xgridvisible=false,  xlabel = ylb[1], ygridvisible=false);
-scatterfit!(ax, bn, sb);
-Label(f[0, :], rich("考虑不同地理位置上母线负荷的不同模式，在四类不同场景数和两类不同的传输线容量缩放系数条件下的测试结果"; font = "SimSun"), fontsize = 14)
+scatterfit!(ax, bn, sb; c = cV[3]);
+Label(f[0, :], rich(
+    "采用人工合成负荷，在4种不同的",
+    rich("S";font=:italic),
+    "和两类不同的",
+    rich(rich("K";font=:italic), superscript("f")),
+    "条件下的测试结果"; font = "SimSun")
+)
 save("Ncut_off_8_subplots.svg", f)
 
