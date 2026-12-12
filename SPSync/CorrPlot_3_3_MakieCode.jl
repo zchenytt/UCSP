@@ -109,38 +109,47 @@ save("S2000_2_by_2_rgap.svg", f)
 
 
 
-
-f = Figure(; size = (800, 600));
-cAd = D[2000, true, .75];
-tiTle = rich(rich("S"; font = :italic), " = 2000，考虑不同地理位置上母线负荷的不同模式，传输线容量缩放系数为0.75，在随机种子为0至39时的测试结果分布"; font="SimSun");
-tm, tn =  cAd["lp_time"];
-sb, ev = cAd["mip_time"];
-da = [tm, tn, sb, ev];
-dla = map(x -> rich(x; font="SimSun"), ["主问题时间", "子问题LP时间", "强化割生成时间", "子问题评估时间"]);
+cV = Makie.wong_colors(); # a color vector of length 7
+kfe() = rich(rich("K";font=:italic), superscript("f"), "=");
+Seq() = rich(rich("S";font=:italic), "=");
+_lds(t) = ifelse(t,"采用人工合成负荷,","采用真实负荷,")
+lds(t) = rich(_lds(t); font="SimSun")
+Ps = rich("频数"; font="SimSun");
+Sint,isRenGong,KfFlt = 2000, true, 0.75;
+cAd = D[Sint, isRenGong, KfFlt];
+tiTle = rich(Seq(),"$Sint,",lds(isRenGong),kfe(),string(KfFlt),
+",在40个随机算例下的测试结果分布 (对角线-直方图,上三角-2D直方图,下三角-散点图)
+(首行子图的上标注注释它所在列的所有x轴数据；末列子图的右标注注释它所在行的所有y轴数据)";
+font="SimSun");
+Xd = rich("计算耗时/s";font="SimSun");
+dla = map(x -> rich(x; font="SimSun"), ["主问题", "子问题LP", "强化割生成", "子问题评估"]);
 dclr = cV[[4, 5, 6, 3]];
+tm, tn = cAd["lp_time"];sb, ev = cAd["mip_time"];da = [tm, tn, sb, ev];
 xticks = range(0., ceil(maximum(tm); digits = 2); length = 4);
 f = Figure(; size = (800, 600));
-ax11 = Axis(f[1,1]; ylabel = dla[1], ylabelcolor = dclr[1], yticklabelcolor = dclr[1], ytickcolor = dclr[1], xticks=xticks, xgridvisible=false, ygridvisible=false);
-ax21 = Axis(f[2,1]; ylabel = dla[2], ylabelcolor = dclr[2], xgridvisible=false, ygridvisible=false, xticks=xticks);
-ax31 = Axis(f[3,1]; ylabel = dla[3], ylabelcolor = dclr[3], xgridvisible=false, ygridvisible=false, xticks=xticks);
-ax41 = Axis(f[4,1]; ylabel = dla[4], ylabelcolor = dclr[4], xlabel = dla[1], xlabelcolor = dclr[1], xticks=xticks, xgridvisible=false, ygridvisible=false);
-ax42 = Axis(f[4,2]; xlabel = dla[2], xlabelcolor = dclr[2], xgridvisible=false, ygridvisible=false);
-ax43 = Axis(f[4,3]; xlabel = dla[3], xlabelcolor = dclr[3], xgridvisible=false, ygridvisible=false);
-ax44 = Axis(f[4,4]; yticklabelcolor = dclr[4], ytickcolor = dclr[4], xlabel = dla[4], xlabelcolor = dclr[4], xgridvisible=false, ygridvisible=false);
-ax22 = Axis(f[2,2]; yticklabelcolor = dclr[2], ytickcolor = dclr[2], xgridvisible=false, ygridvisible=false);
-ax33 = Axis(f[3,3]; yticklabelcolor = dclr[3], ytickcolor = dclr[3], xgridvisible=false, ygridvisible=false);
-ax32 = Axis(f[3,2]; xgridvisible=false, ygridvisible=false);
-hist!(ax11, da[1]; color = dclr[1], bins = 30);
-hist!(ax22, da[2]; color = dclr[2], bins = 30);
-hist!(ax33, da[3]; color = dclr[3], bins = 30);
-hist!(ax44, da[4]; color = dclr[4], bins = 30);
-# upper triangle
-ax12 = Axis(f[1,2]; xgridvisible=false, ygridvisible=false);
-ax13 = Axis(f[1,3]; xgridvisible=false, ygridvisible=false);
-ax14 = Axis(f[1,4]; xgridvisible=false, ygridvisible=false);
-ax23 = Axis(f[2,3]; xgridvisible=false, ygridvisible=false);
-ax24 = Axis(f[2,4]; xgridvisible=false, ygridvisible=false);
-ax34 = Axis(f[3,4]; xgridvisible=false, ygridvisible=false);
+for i=1:4
+    ax2 = Axis(f[i,4];ylabel=dla[i],ylabelcolor=dclr[i],yticklabelsvisible=false,yticksvisible=false,yaxisposition=:right,xgridvisible=false,ygridvisible=false); hidespines!(ax2); hidexdecorations!(ax2)
+end
+xticklabelsize = 11;
+ax14 = Axis(f[1,4]; ylabel=Xd,title=dla[4],titlecolor=dclr[4],xgridvisible=false,ygridvisible=false);
+ax13 = Axis(f[1,3]; xticklabelsize=xticklabelsize,ylabel=Xd,title=dla[3],titlecolor=dclr[3],xgridvisible=false,ygridvisible=false);
+ax12 = Axis(f[1,2]; ylabel=Xd,title=dla[2],titlecolor=dclr[2],xgridvisible=false,ygridvisible=false);
+ax11 = Axis(f[1,1]; xticks=xticks,title=dla[1],titlecolor=dclr[1],ylabel=Ps,ylabelcolor=dclr[1],yticklabelcolor=dclr[1],ytickcolor=dclr[1], xgridvisible=false, ygridvisible=false);
+ax22 = Axis(f[2,2]; ylabel=Ps,ylabelcolor=dclr[2],yticklabelcolor=dclr[2],ytickcolor=dclr[2], xgridvisible=false, ygridvisible=false);
+ax33 = Axis(f[3,3]; xticklabelsize=xticklabelsize,ylabel=Ps,ylabelcolor=dclr[3],yticklabelcolor=dclr[3],ytickcolor=dclr[3], xgridvisible=false, ygridvisible=false);
+ax44 = Axis(f[4,4]; xlabel=Xd,ylabel=Ps,ylabelcolor=dclr[4],yticklabelcolor=dclr[4],ytickcolor=dclr[4], xgridvisible=false, ygridvisible=false);
+ax24 = Axis(f[2,4]; ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax23 = Axis(f[2,3]; xticklabelsize=xticklabelsize,ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax21 = Axis(f[2,1]; xticks=xticks,ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax34 = Axis(f[3,4]; ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax32 = Axis(f[3,2]; ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax31 = Axis(f[3,1]; xticks=xticks,ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax43 = Axis(f[4,3]; xticklabelsize=xticklabelsize,xlabel=Xd,ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax42 = Axis(f[4,2]; xlabel=Xd,ylabel=Xd,xgridvisible=false,ygridvisible=false);
+ax41 = Axis(f[4,1]; xticks=xticks,xlabel=Xd,ylabel=Xd,xgridvisible=false,ygridvisible=false);
+for (ax,da,cl) = zip((ax11,ax22,ax33,ax44),da,dclr)
+    hist!(ax, da; color = cl, bins = 30)
+end
 scatterfit!(ax21, da[1], da[2]);
 hist2d!(ax12, da[2], da[1]);
 scatterfit!(ax31, da[1], da[3]);
@@ -153,8 +162,8 @@ scatterfit!(ax42, da[2], da[4]);
 hist2d!(ax24, da[4], da[2]);
 scatterfit!(ax43, da[3], da[4]);
 hist2d!(ax34, da[4], da[3]);
-Label(f[0, :], tiTle, fontsize = 12)
-fsave("S2000_true_0p75_time.svg", f)
+Label(f[0, :], tiTle)
+save("S2000_true_0p75_time.svg", f)
 
 
 
