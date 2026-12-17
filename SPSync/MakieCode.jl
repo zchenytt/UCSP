@@ -219,3 +219,41 @@ Label(f[0, :], rich(
 )
 save("Ncut_off_8_subplots.svg", f)
 
+
+
+
+
+
+
+
+
+using CairoMakie
+Makie.update_theme!(
+    fonts = (
+        regular = "Times New Roman",
+        bold = "Times New Roman Bold",
+        italic = "Times New Roman Italic",
+        bold_italic = "Times New Roman Bold Italic",
+    )
+)
+ma(i) = ifelse(i,:star5,:rect)
+tiTle = rich("按次序添加的割平面的分离程度(Benders:■; 增强Benders:★)";font="SimSun")
+yla = rich(rich("分离程度"; font="SimSun"), rich("Sep"; font=:italic), superscript("a"))
+ylr = rich(rich("相对分离程度"; font="SimSun"), rich("Sep"; font=:italic), superscript("r"))
+xla = rich("割平面的索引"; font="SimSun")
+is = 1:22;
+issb = Bool[0,0,0,0,0,1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1,1,1,1,0];
+vio = [3.742807e+03,4.440208e+02,1.197502e+02,9.321830e+01,4.690274e+01,72.26346,37.78607, 53.20073, 45.16542, 35.4157, 17.33149, 29.0386, 1.85089, 9.699975, 2.566302, 4.63899, 1.378303e+02, 47.93633, 6.759645, 1.424072, 8.742687, 4.379785e+01];
+rgc = [1.105214,0.3425853,0.08853899,0.07023133,0.03634808,0.05487223, 0.02926432, 0.04067226, 0.03385738, 0.02663591, 0.01320239, 0.02189609, 0.001429935, 0.007410297, 0.001965453, 0.00354196, 9.480363e-02, 0.03509685, 0.005097091, 0.001077393, 0.006577272, 3.226614e-02];
+cl = (:blue, :magenta3)
+f = Figure(; size=(500,300));
+ax1 = Axis(f[1,1]; title=tiTle, xlabel=xla, ylabel=yla, ylabelcolor=cl[1], xticks = 1:22, yscale=log10, yticklabelcolor = cl[1], xgridvisible=false, ygridvisible=false);
+ax2 = Axis(f[1,1]; ylabel=ylr, ylabelcolor=cl[2], yscale=log10, ygridvisible=false, yticklabelcolor = cl[2], yaxisposition = :right)
+hidespines!(ax2); hidexdecorations!(ax2)
+for i = is
+    scatter!(ax1, is[i], vio[i]; markersize = 16, color = cl[1], marker = ma(issb[i]))
+    scatter!(ax2, is[i], rgc[i]; markersize = 11, color = cl[2], marker = ma(issb[i]))
+end
+annotation!(ax1, [(5, 5)]; text = [rich("前9个为根节点上添加\n之后为分支定界树上添加";font = "SimSun")])
+save("BenCutSeriesAnnot.svg", f)
+
