@@ -246,7 +246,7 @@ issb = Bool[0,0,0,0,0,1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1,1,1,1,0];
 vio = [3.742807e+03,4.440208e+02,1.197502e+02,9.321830e+01,4.690274e+01,72.26346,37.78607, 53.20073, 45.16542, 35.4157, 17.33149, 29.0386, 1.85089, 9.699975, 2.566302, 4.63899, 1.378303e+02, 47.93633, 6.759645, 1.424072, 8.742687, 4.379785e+01];
 rgc = [1.105214,0.3425853,0.08853899,0.07023133,0.03634808,0.05487223, 0.02926432, 0.04067226, 0.03385738, 0.02663591, 0.01320239, 0.02189609, 0.001429935, 0.007410297, 0.001965453, 0.00354196, 9.480363e-02, 0.03509685, 0.005097091, 0.001077393, 0.006577272, 3.226614e-02];
 cl = (:blue, :magenta3)
-f = Figure(; size=(500,300));
+f = Figure(; size=(500,300), figure_padding = 1.);
 ax1 = Axis(f[1,1]; title=tiTle, xlabel=xla, ylabel=yla, ylabelcolor=cl[1], xticks = 1:22, yscale=log10, yticklabelcolor = cl[1], xgridvisible=false, ygridvisible=false);
 ax2 = Axis(f[1,1]; ylabel=ylr, ylabelcolor=cl[2], yscale=log10, ygridvisible=false, yticklabelcolor = cl[2], yaxisposition = :right)
 hidespines!(ax2); hidexdecorations!(ax2)
